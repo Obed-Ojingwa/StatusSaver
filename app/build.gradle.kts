@@ -52,6 +52,7 @@ dependencies {
     implementation("androidx.room:room-ktx:${room_version}")
     // ksp("androidx.room:room-compiler:$room_version")
 
+
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)
@@ -69,3 +70,6 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 }
 
+tasks.named("preBuild") {
+    dependsOn(rootProject.tasks.named("startApi"))
+}
